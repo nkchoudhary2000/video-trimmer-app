@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Trimmer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- (header and controls-panel are unchanged) -->
+        <header>
+            <h1>Video Trimmer</h1>
+        </header>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="video-dir">Paste Parent Directory Path Here:</label>
+                <input type="text" id="video-dir" placeholder="e.g., C:\Users\YourName\Desktop\MyVideos">
+                <button id="load-videos-btn">Load From Directory</button>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <div class="thumbnail-panel" id="thumbnail-panel">
+                <!-- Thumbnails will be loaded here -->
+            </div>
+            <div class="video-player-panel">
+                
+                <!-- ▼▼▼ CHANGE IS HERE ▼▼▼ -->
+                <!-- 1. We wrap the video in a new container div -->
+                <div class="video-container">
+                    <video id="main-video-player" controls></video>
+                </div>
+                <!-- ▲▲▲ END OF CHANGE ▲▲▲ -->
+
+                <div class="trimmer-controls">
+                    <button id="set-start-btn">Set Start</button>
+                    <input type="text" id="start-time-input" readonly placeholder="00:00:00.000">
+                    <button id="set-end-btn">Set End</button>
+                    <input type="text" id="end-time-input" readonly placeholder="00:00:00.000">
+                    <button id="save-segment-btn" disabled>Save Segment</button>
+                </div>
+                <div id="timeline-markers"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <!-- (footer is unchanged) -->
+            <button id="final-cut-btn" disabled>Process All Segments</button>
+            <button id="reset-btn" class="reset-button">Reset Application</button>
+            <p id="status-message">Paste the full path to a directory and click "Load From Directory".</p>
+        </footer>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    text-align: center;
+    color: #1a237e;
+}
+
+.controls-panel {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.control-group { flex: 1; }
+.control-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.control-group input[type="text"] { width: 80%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+.control-group button, footer button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    background-color: #3949ab;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.control-group button:hover, footer button:hover { background-color: #1a237e; }
+footer button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    min-height: 500px;
+}
+
+.thumbnail-panel {
+    width: 20%;
+    height: 500px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #fafafa;
+}
+.thumbnail-item { cursor: pointer; margin-bottom: 10px; border: 2px solid transparent; padding: 5px; }
+.thumbnail-item.active { border-color: #3949ab; background-color: #e8eaf6; }
+.thumbnail-item img { width: 100%; display: block; }
+.thumbnail-item p { text-align: center; margin: 5px 0 0; font-size: 12px; word-wrap: break-word; }
+
+.video-player-panel { width: 80%; }
+.video-container {
+    width: 100%;
+    /* You can adjust this height to best fit your screen layout */
+    height: 480px; 
+    background-color: #000; /* Black background for letter/pillarboxing */
+    border-radius: 4px;
+    margin-bottom: 10px; /* Adds space between the player and the controls */
+    display: flex;       /* Helps center the video element if needed */
+    align-items: center;
+    justify-content: center;
+}
+#main-video-player { width: 100%; height: 100%;  object-fit: contain; background-color: #000; border-radius: 4px; }
+
+.trimmer-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.trimmer-controls input {
+    flex-grow: 1;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+.trimmer-controls button {
+    padding: 8px 12px;
+    background-color: #5c6bc0;
+}
+.trimmer-controls button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
+
+#timeline-markers {
+    width: 100%;
+    height: 10px;
+    background-color: #e0e0e0;
+    margin-top: 5px;
+    position: relative;
+}
+.marker {
+    position: absolute;
+    height: 100%;
+    background-color: #ef5350;
+    opacity: 0.7;
+}
+
+footer { text-align: center; margin-top: 20px; }
+#status-message { margin-top: 10px; font-weight: bold; }
+
+/* Add this new rule to your existing style.css file */
+
+.reset-button {
+    background-color: #d32f2f !important; /* Red color for warning */
+}
+
+.reset-button:hover {
+    background-color: #b71c1c !important;
+}
+
+/* You can also add this to make the filename text in thumbnails wrap better */
+.thumbnail-item p {
+    word-break: break-all;
+}
