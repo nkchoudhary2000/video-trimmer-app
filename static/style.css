@@ -60,17 +60,16 @@ footer button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
 .thumbnail-item { cursor: pointer; margin-bottom: 10px; border: 2px solid transparent; padding: 5px; }
 .thumbnail-item.active { border-color: #3949ab; background-color: #e8eaf6; }
 .thumbnail-item img { width: 100%; display: block; }
-.thumbnail-item p { text-align: center; margin: 5px 0 0; font-size: 12px; word-wrap: break-word; }
+.thumbnail-item p { text-align: center; margin: 5px 0 0; font-size: 12px; word-wrap: break-word; word-break: break-all; }
 
 .video-player-panel { width: 80%; }
 .video-container {
     width: 100%;
-    /* You can adjust this height to best fit your screen layout */
     height: 480px; 
-    background-color: #000; /* Black background for letter/pillarboxing */
+    background-color: #000;
     border-radius: 4px;
-    margin-bottom: 10px; /* Adds space between the player and the controls */
-    display: flex;       /* Helps center the video element if needed */
+    margin-bottom: 10px;
+    display: flex;
     align-items: center;
     justify-content: center;
 }
@@ -101,6 +100,7 @@ footer button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
     background-color: #e0e0e0;
     margin-top: 5px;
     position: relative;
+    border-radius: 5px;
 }
 .marker {
     position: absolute;
@@ -112,17 +112,68 @@ footer button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
 footer { text-align: center; margin-top: 20px; }
 #status-message { margin-top: 10px; font-weight: bold; }
 
-/* Add this new rule to your existing style.css file */
-
 .reset-button {
-    background-color: #d32f2f !important; /* Red color for warning */
+    background-color: #d32f2f !important;
 }
 
 .reset-button:hover {
     background-color: #b71c1c !important;
 }
 
-/* You can also add this to make the filename text in thumbnails wrap better */
-.thumbnail-item p {
-    word-break: break-all;
+/* ▼▼▼ NEW STYLES FOR SEGMENTS TABLE ▼▼▼ */
+#segments-container {
+    margin-top: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
 }
+
+#segments-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#segments-table th, #segments-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+#segments-table th {
+    background-color: #f7f7f7;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+#segments-table td input[type="text"] {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-sizing: border-box; /* Important for padding */
+}
+
+#segments-table .actions-cell {
+    display: flex;
+    gap: 5px;
+}
+
+#segments-table button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 3px;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.play-segment-btn { background-color: #26a69a; }
+.play-segment-btn:hover { background-color: #00897b; }
+
+.update-segment-btn { background-color: #42a5f5; }
+.update-segment-btn:hover { background-color: #1e88e5; }
+
+.delete-segment-btn { background-color: #ef5350; }
+.delete-segment-btn:hover { background-color: #e53935; }

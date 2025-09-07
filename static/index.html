@@ -8,7 +8,6 @@
 </head>
 <body>
     <div class="container">
-        <!-- (header and controls-panel are unchanged) -->
         <header>
             <h1>Video Trimmer</h1>
         </header>
@@ -27,12 +26,9 @@
             </div>
             <div class="video-player-panel">
                 
-                <!-- ▼▼▼ CHANGE IS HERE ▼▼▼ -->
-                <!-- 1. We wrap the video in a new container div -->
                 <div class="video-container">
                     <video id="main-video-player" controls></video>
                 </div>
-                <!-- ▲▲▲ END OF CHANGE ▲▲▲ -->
 
                 <div class="trimmer-controls">
                     <button id="set-start-btn">Set Start</button>
@@ -42,11 +38,16 @@
                     <button id="save-segment-btn" disabled>Save Segment</button>
                 </div>
                 <div id="timeline-markers"></div>
+
+                <!-- ▼▼▼ NEW ELEMENT FOR THE SEGMENTS TABLE ▼▼▼ -->
+                <div id="segments-container">
+                    <!-- The segments table will be dynamically generated here -->
+                </div>
+
             </div>
         </main>
         
         <footer>
-            <!-- (footer is unchanged) -->
             <button id="final-cut-btn" disabled>Process All Segments</button>
             <button id="reset-btn" class="reset-button">Reset Application</button>
             <p id="status-message">Paste the full path to a directory and click "Load From Directory".</p>
